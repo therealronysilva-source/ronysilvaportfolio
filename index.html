@@ -11,7 +11,7 @@
 header{height:148px;display:flex;align-items:center;justify-content:center;position:relative;border-bottom:1px solid #17181a;background:linear-gradient(180deg,#111316,#090a0c)}
 .brand{text-align:center}.brand h1{font-size:clamp(25px,4vw,43px);font-weight:300;letter-spacing:.34em;margin:0 0 9px 0;padding-left:.34em}.brand p{font-size:11px;letter-spacing:.48em;color:#c5c1b8;margin:0;padding-left:.48em}
 .menu{position:absolute;right:34px;top:48px;background:none;border:0;color:#eee;font-size:27px;cursor:pointer}
-.intro{text-align:center;padding:48px 20px 34px}.intro h2{font-size:clamp(17px,2vw,25px);font-weight:300;letter-spacing:.32em;margin:0 0 17px;padding-left:.32em}.intro .down{font-size:28px;color:#aaa}
+.intro{text-align:center;padding:48px 20px 34px}.intro h2{font-size:clamp(17px,2vw,25px);font-weight:300;letter-spacing:.32em;margin:0 0 17px;padding-left:.32em}.intro .down{display:inline-flex;align-items:center;justify-content:center;width:54px;height:34px;margin:0 auto;border:1px solid transparent;background:transparent;color:#aaa;font:inherit;font-size:28px;line-height:1;cursor:pointer;transition:color .25s,transform .25s,border-color .25s}.intro .down:hover,.intro .down:focus-visible{color:var(--gold);border-color:var(--gold);outline:none}.discography-collapsed .intro .down{transform:rotate(180deg)}.discography-collapsed .grid,.discography-collapsed .note{display:none}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:0 3px 45px}
 .tile{position:relative;aspect-ratio:1/1;overflow:hidden;background:#191b20;cursor:pointer;isolation:isolate}
 .tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .5s;filter:saturate(.8)}
@@ -37,6 +37,19 @@ dialog{border:1px solid #48433a;background:#101114;color:var(--ink);padding:30px
 .send-project{position:absolute;left:34px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border:1px solid var(--gold);color:var(--ink);background:transparent;text-decoration:none;font-size:10px;letter-spacing:.2em;text-transform:uppercase;transition:background .25s,color .25s,border-color .25s}
 .send-project:hover,.send-project:focus-visible{background:var(--gold);color:#090a0c;border-color:var(--gold);outline:none}
 @media(max-width:620px){.send-project{left:14px;top:auto;bottom:14px;transform:none;min-height:34px;padding:0 11px;font-size:8px;letter-spacing:.12em}header{height:120px}.menu{right:14px;top:38px}}
+
+.about-section{margin:0 3px;border-top:1px solid rgba(255,255,255,.09);border-bottom:1px solid rgba(255,255,255,.09);text-align:center}
+.about-heading{padding:30px 16px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.about-heading h2{margin:0;color:#eee;font-size:clamp(13px,1.35vw,18px);font-weight:400;letter-spacing:.32em;padding-left:.32em}
+.about-down{display:inline-flex;align-items:center;justify-content:center;width:54px;height:34px;border:1px solid transparent;background:transparent;color:#aaa;font:inherit;font-size:28px;line-height:1;cursor:pointer;transition:color .25s,transform .25s,border-color .25s}
+.about-down:hover,.about-down:focus-visible{color:var(--gold);border-color:var(--gold);outline:none}
+.about-section.about-open .about-down{transform:rotate(180deg)}
+.about-content{max-width:760px;margin:0 auto;padding:12px 24px 58px;color:#aaa;animation:aboutReveal .35s ease both}
+.about-content h3{margin:0 0 10px;color:#eee;font-size:19px;font-weight:400;letter-spacing:.28em}
+.about-content p{margin:8px 0;font-size:12px;letter-spacing:.12em;line-height:1.9}
+.about-content .about-placeholder{max-width:540px;margin:22px auto 0;color:#888;font-size:11px;letter-spacing:.08em}
+@keyframes aboutReveal{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){.about-heading{padding:25px 12px 19px}.about-content{padding:8px 18px 42px}}
 </style>
 </head>
 <body>
@@ -45,9 +58,20 @@ dialog{border:1px solid #48433a;background:#101114;color:var(--ink);padding:30px
   <div class="brand"><h1>RONY SILVA</h1><p>MIX &amp; MASTERING</p></div>
   <button class="menu" aria-label="Abrir informações" onclick="document.getElementById('about').showModal()">☰</button>
 </header>
-<section class="intro"><h2>SELECTED DISCOGRAPHY</h2><div class="down">⌄</div></section>
+<section class="intro"><h2>VER DISCOGRAFIA</h2><button class="down" id="toggleDiscography" type="button" aria-label="Ocultar discografia" aria-expanded="true">⌄</button></section>
 <main class="grid" id="grid" aria-label="Discografia selecionada"></main>
 <p class="note">SELECTED MIXING &amp; MASTERING CREDITS</p>
+<section class="about-section" id="aboutSection" aria-labelledby="aboutHeading">
+  <div class="about-heading">
+    <h2 id="aboutHeading">SOBRE MIM</h2>
+    <button class="down about-down" id="toggleAbout" type="button" aria-label="Mostrar sobre mim" aria-expanded="false">⌄</button>
+  </div>
+  <div class="about-content" id="aboutContent" hidden>
+    <h3>RONY SILVA</h3>
+    <p>Mixagem &amp; masterização</p>
+    <p class="about-placeholder">Um pouco da minha trajetória, visão musical e trabalho como engenheiro de áudio.</p>
+  </div>
+</section>
 <footer>RONY SILVA &nbsp;·&nbsp; MIXING &amp; MASTERING</footer>
 <dialog id="about"><button class="close" aria-label="Fechar" onclick="this.closest('dialog').close()">×</button><div class="modal-year">AUDIO ENGINEER · BRAZIL</div><h2 class="modal-title">Rony Silva</h2><p class="modal-artist">Mixagem &amp; masterização</p><p style="color:#aaa;line-height:1.6">Portfólio em construção. Em breve, trabalhos reais, créditos e links para ouvir.</p><div class="modal-kind">CONTATO · SEUS LINKS ENTRARÃO AQUI</div></dialog>
 <script>
@@ -64,6 +88,23 @@ const legacyWorks = [
 const SUPABASE_URL='https://vezlqqhwyubaloatyijz.supabase.co';
 const SUPABASE_KEY='sb_publishable_nuHxi77JwWEw2r7PNnZ_rA_tueYJKHh';
 const grid=document.getElementById('grid');
+const discographyToggle=document.getElementById('toggleDiscography');
+discographyToggle.addEventListener('click',()=>{
+ const collapsed=document.body.classList.toggle('discography-collapsed');
+ discographyToggle.setAttribute('aria-expanded',String(!collapsed));
+ discographyToggle.setAttribute('aria-label',collapsed?'Mostrar discografia':'Ocultar discografia');
+});
+
+const aboutSection=document.getElementById('aboutSection');
+const aboutToggle=document.getElementById('toggleAbout');
+const aboutContent=document.getElementById('aboutContent');
+aboutToggle.addEventListener('click',()=>{
+ const expanded=aboutToggle.getAttribute('aria-expanded')!=='true';
+ aboutToggle.setAttribute('aria-expanded',String(expanded));
+ aboutToggle.setAttribute('aria-label',expanded?'Ocultar sobre mim':'Mostrar sobre mim');
+ aboutContent.hidden=!expanded;
+ aboutSection.classList.toggle('about-open',expanded);
+});
 function lines(value){return String(value||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);}
 function addCredit(container,label,value){const values=lines(value);if(!values.length)return;const block=document.createElement('div');block.className='modal-detail';const strong=document.createElement('strong');strong.textContent=label+':';const names=document.createElement('div');names.textContent=values.join('\n');block.append(strong,names);container.append(block);}
 function renderProject(p){
